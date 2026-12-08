@@ -1,25 +1,37 @@
 # HealCUT
 
-HealCUT is a browser-based clipping studio with a small Python server. The web page handles YouTube playback and browser-authorized live capture; Python serves the app and provides an FFmpeg-powered cutter for saved video files.
+## Download and start on Windows
 
-## Run locally with Python
+**[Download HealCUT for Windows](https://github.com/Elzzy/HealCut/releases/latest/download/HealCUT-Windows-Portable.zip)**
 
-1. Install Python 3.10 or newer.
-2. Install FFmpeg and make sure `ffmpeg` is available on your PATH.
-3. From this folder, run `python app.py`.
-4. Open [http://localhost:8765](http://localhost:8765).
+1. Open your **Downloads** folder.
+2. Right-click **HealCUT-Windows-Portable.zip** and choose **Extract All…**. Choose **Extract**.
+3. Open the new **HealCut** folder and double-click **START HERE.txt**.
+4. To open HealCUT, double-click **Run HealCUT.bat**. Leave the black window open while you use the app; close it when you are done.
 
-The Python cutter lets you choose a local video and start/end times in seconds. It exports an MP4 at 1920×1080, preserving the source aspect ratio with padding when needed. The video is processed on the computer running HealCUT; the temporary upload and output are removed after download.
+You do not need to install Python or FFmpeg. Keep everything in the extracted folder together. If Windows shows a security warning you do not recognize, stop and ask someone you trust for help.
 
-## Live YouTube clipping
+[See the full beginner guide](https://github.com/Elzzy/HealCut/releases/latest).
 
-Paste a public or unlisted YouTube Live link, load the stream, and use its rewind controls to select a section. The browser requires you to share the HealCUT tab with audio for live capture. YouTube does not expose its underlying video feed to an ordinary web page, so this live workflow uses browser tab capture and may require the app to stay open during the clip.
+## What HealCUT does
 
-The Python FFmpeg cutter works on video files you already have. It does not bypass YouTube access controls or turn a YouTube URL into a source file.
+HealCUT is a browser-based clipping studio. It can make a clip from a video file already on your computer, or record a section of a public or unlisted YouTube Live stream using browser tab sharing.
 
-## Notes
+### Clip a video file on your computer
 
-- The Python server uses only the Python standard library; FFmpeg is required for file cutting.
-- File uploads are limited to 2 GB and clip duration to four hours.
-- MP4 encoding can take time, depending on source size and computer speed.
-- Use only videos you have permission to record and clip.
+1. Open **Python cutter · saved video files** in HealCUT.
+2. Choose a video file.
+3. Enter the start and end times in seconds. For example, `15` and `45` makes a 30-second clip starting at 15 seconds.
+4. Choose **Cut with Python**. The finished MP4 downloads to your Downloads folder.
+
+Large videos can take a while to process. HealCUT exports 1920×1080 MP4 and preserves the source proportions.
+
+### Clip a YouTube Live stream
+
+Paste a public or unlisted YouTube Live link and choose **Load & connect**. If asked, share the HealCUT browser tab and turn on tab audio. The stream must allow rewinding. Keep HealCUT open during recording.
+
+HealCUT does not download YouTube videos or bypass access controls. Only record and clip videos you have permission to use.
+
+## Run locally from source
+
+For people comfortable with Python: install Python 3.10 or newer and FFmpeg, run `python app.py`, then open [http://localhost:8765](http://localhost:8765).
