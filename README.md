@@ -1,12 +1,16 @@
 # HealCUT
 
-## Use HealCUT on a phone, from anywhere
+## Make a shareable YouTube clip on your phone
 
 **[Open HealCUT in your phone browser](https://elzzy.github.io/HealCut/)**
 
-Choose a video saved on your Android phone or iPhone, enter start and end times, then tap **Make my clip** and **Save my clip**. Your video is processed in the browser on your device; it is not uploaded to HealCUT.
+1. Paste a YouTube video or livestream link and tap **Show video**.
+2. Tap **Open video in YouTube**.
+3. In YouTube, tap **Clip** (sometimes under **More**), choose 5–60 seconds, add a title, then tap **Share clip**.
 
-The first use downloads the browser video tool (about 31 MB). Keep the page open while it works. Shorter videos work best on phones, especially older models.
+YouTube creates and hosts the shareable clip. It is not an MP4 download. Clips must be enabled for the video; live streams need DVR and have additional time limits. [Read YouTube’s clip instructions](https://support.google.com/youtube/answer/10332730).
+
+HealCUT checks the pasted link in your browser and does not save it.
 
 ## Download and start on Windows
 
@@ -19,24 +23,9 @@ The first use downloads the browser video tool (about 31 MB). Keep the page open
 
 You do not need to install Python or FFmpeg. Keep everything in the extracted folder together. If Windows shows a security warning you do not recognize, stop and ask someone you trust for help.
 
-## What HealCUT does
+## Other HealCUT tools
 
-HealCUT is a browser-based clipping studio. The phone web app trims a video saved on your device. The Windows app can make clips from video files on the computer or record a section of a public or unlisted YouTube Live stream using browser tab sharing.
-
-### Clip a video file on your computer
-
-1. Open **Python cutter · saved video files** in HealCUT.
-2. Choose a video file.
-3. Enter the start and end times in seconds. For example, `15` and `45` makes a 30-second clip starting at 15 seconds.
-4. Choose **Cut with Python**. The finished MP4 downloads to your Downloads folder.
-
-Large videos can take a while to process. HealCUT exports 1920×1080 MP4 and preserves the source proportions.
-
-### Clip a YouTube Live stream on Windows
-
-Paste a public or unlisted YouTube Live link and choose **Load & connect**. If asked, share the HealCUT browser tab and turn on tab audio. The stream must allow rewinding. Keep HealCUT open during recording.
-
-HealCUT does not download YouTube videos or bypass access controls. Only record and clip videos you have permission to use.
+The Windows app can also make clips from video files on the computer. For its usage and setup, open the **Run HealCUT.bat** app on Windows.
 
 ## Run locally from source
 
