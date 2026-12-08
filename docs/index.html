@@ -4,59 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10110f">
-<meta name="description" content="Preview and cut a video on your phone. Your video stays on your device.">
-<title>HealCUT — Live video cutter</title>
+<meta name="description" content="Use YouTube's official Clip feature to make and share a short clip from an eligible video or livestream.">
+<title>HealCUT — Make a YouTube clip</title>
 <style>
-:root{color-scheme:dark;--bg:#10110f;--panel:#191a17;--line:#30322c;--muted:#c1c3b8;--text:#f5f4ee;--lime:#d6f36a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.top{padding:16px max(18px,env(safe-area-inset-left));border-bottom:1px solid var(--line);font-size:20px;font-weight:800}.top i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);margin-right:8px}main{max-width:620px;margin:auto;padding:22px 16px calc(32px + env(safe-area-inset-bottom))}h1{font-size:30px;line-height:1.15;margin:10px 0}.intro{color:var(--muted);margin:0 0 22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.label{display:block;font-weight:700;margin:12px 0 6px}input,button{font:inherit;border-radius:10px}input{padding:10px;background:#11120f;color:white;border:1px solid #54564c;min-height:48px;width:100%}input[type=file]{padding:12px}.primary{width:100%;min-height:54px;margin-top:16px;background:var(--lime);border:0;color:#17190f;font-weight:800}.primary:disabled{opacity:.5}.status{min-height:28px;margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere}.privacy{margin:14px 0 0;color:var(--muted);font-size:14px}.privacy b{color:var(--text)}.progress{height:10px;background:#30322c;border-radius:99px;overflow:hidden;margin-top:12px}.progress span{display:block;width:0;height:100%;background:var(--lime);transition:width .2s}.download{display:block;margin-top:12px;padding:14px;text-align:center;background:#26321a;color:var(--lime);border-radius:10px;font-weight:750;text-decoration:none}.small{font-size:14px;color:var(--muted);margin-top:20px}video{display:block;width:100%;max-height:360px;background:#050505;border-radius:10px;margin-top:12px}.preview-tools{margin-top:14px;padding:12px;background:#11120f;border:1px solid var(--line);border-radius:12px}.timeline-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-bottom:4px}.timeline-head strong{color:var(--text)}input[type=range]{padding:0;min-height:40px;accent-color:var(--lime);border:0;background:transparent}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mark-row{display:flex;align-items:center;gap:8px}.mark-row input{min-width:0}.mark{min-height:48px;padding:7px 10px;background:#30322c;color:var(--text);border:1px solid #54564c;font-size:14px;font-weight:700;white-space:nowrap}.hint{font-size:13px;color:var(--muted);margin:4px 0 0}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:390px){.pair{grid-template-columns:1fr}h1{font-size:27px}.mark{font-size:13px}}
+:root{color-scheme:dark;--bg:#10110f;--panel:#191a17;--line:#30322c;--muted:#c1c3b8;--text:#f5f4ee;--lime:#d6f36a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.top{padding:16px max(18px,env(safe-area-inset-left));border-bottom:1px solid var(--line);font-size:20px;font-weight:800}.top i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);margin-right:8px}main{max-width:660px;margin:auto;padding:22px 16px calc(36px + env(safe-area-inset-bottom))}h1{font-size:30px;line-height:1.15;margin:10px 0}.intro{color:var(--muted);margin:0 0 22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.label{display:block;font-weight:750;margin:12px 0 7px}input,button{width:100%;min-height:52px;font:inherit;border-radius:10px}input{padding:11px;background:#11120f;color:white;border:1px solid #54564c}button{padding:12px 16px;cursor:pointer}.primary{margin-top:12px;background:var(--lime);border:0;color:#17190f;font-weight:800}.secondary{margin-top:12px;background:#30322c;border:1px solid #54564c;color:var(--text);font-weight:750}.status{min-height:26px;margin:10px 0 0;color:var(--muted);overflow-wrap:anywhere}.preview{margin-top:16px;aspect-ratio:16/9;background:#050505;border-radius:12px;overflow:hidden}.preview iframe{width:100%;height:100%;border:0}.preview[hidden]{display:none}.steps{padding-left:24px;margin:10px 0 0}.steps li{margin:8px 0}.note{font-size:14px;color:var(--muted);margin:16px 0 0}.note a,.help{color:var(--lime)}.help{display:inline-block;margin-top:12px;font-weight:700}.result{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}.brand{color:var(--lime)}@media(max-width:390px){h1{font-size:27px}.card{padding:15px}}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.10/umd/ffmpeg.min.js" defer></script>
 </head>
 <body>
 <header class="top"><i></i>HealCUT</header>
 <main>
-<h1>Live video cutter</h1>
-<p class="intro">Watch your video, move through it, and mark the exact part you want to keep. Then save your cut.</p>
-<section class="card">
-<label class="label" for="video">1. Choose a video from this device</label>
-<input id="video" type="file" accept="video/*">
-<video id="preview" controls playsinline hidden></video>
-<div id="cutTools" hidden>
-<div class="preview-tools">
-<div class="timeline-head"><span>Move through your video</span><strong id="clock">0:00 / 0:00</strong></div>
-<input id="playhead" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position">
-<p class="hint">Play the video or drag the bar to find your cut points.</p>
-</div>
-<div class="pair">
-<div><label class="label" for="start">2. Cut starts at (seconds)</label><div class="mark-row"><input id="start" type="number" min="0" step="0.1" value="0" inputmode="decimal"><button class="mark" id="markStart" type="button">Use current time</button></div></div>
-<div><label class="label" for="end">3. Cut ends at (seconds)</label><div class="mark-row"><input id="end" type="number" min="0.1" step="0.1" value="30" inputmode="decimal"><button class="mark" id="markEnd" type="button">Use current time</button></div></div>
-</div>
-<p class="hint">Tip: play or drag to a moment, then tap “Use current time” to set a cut point.</p>
-</div>
-<button class="primary" id="make">Make my cut</button>
-<div class="progress" id="progress" hidden><span id="bar"></span></div>
-<p class="status" id="status" role="status" aria-live="polite">Choose a video to begin.</p>
-<a class="download" id="download" hidden>Save my cut</a>
+<h1>Make a YouTube clip</h1>
+<p class="intro">Paste a YouTube video or livestream link. HealCUT opens YouTube’s own Clip tool so you can make a short clip and share its link.</p>
+<section class="card" aria-labelledby="step-one">
+<h2 id="step-one">1. Add a YouTube link</h2>
+<label class="label" for="youtubeLink">Video or livestream link</label>
+<input id="youtubeLink" type="url" inputmode="url" autocomplete="url" placeholder="Paste your YouTube link here">
+<button class="primary" id="showVideo" type="button">Show video</button>
+<p class="status" id="status" role="status" aria-live="polite">The link is checked in this browser and is not saved by HealCUT.</p>
+<div class="preview" id="preview" hidden><iframe id="player" title="YouTube video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<button class="secondary" id="openYoutube" type="button" hidden>Open video in YouTube</button>
 </section>
-<p class="privacy"><b>Your video stays on your device.</b> HealCUT processes it in your browser; it is not uploaded to our website.</p>
-<p class="small">The first time you make a cut, your browser downloads the video tool (about 31 MB). Keep this page open while it works. Large videos may be slow or may not fit the available memory on some phones. For best results, use a shorter video and keep the phone charged.</p>
+<section class="card" aria-labelledby="step-two">
+<h2 id="step-two">2. Create your clip in YouTube</h2>
+<ol class="steps">
+<li>On YouTube, tap <b>Clip</b> (you may find it under <b>More</b>).</li>
+<li>Choose a section from 5 to 60 seconds and give it a title.</li>
+<li>Tap <b>Share clip</b> to get a link you can send to others.</li>
+</ol>
+<p class="note">YouTube creates and hosts the shareable clip. HealCUT does not download the livestream or create an MP4. Clip must be available for that video; live streams need DVR enabled and may have other limits.</p>
+<a class="help" href="https://support.google.com/youtube/answer/10332730" target="_blank" rel="noopener">YouTube’s clip instructions</a>
+<div class="result">
+<label class="label" for="clipLink">Already made a clip? Paste its link to open it</label>
+<input id="clipLink" type="url" inputmode="url" autocomplete="url" placeholder="Paste your YouTube clip link">
+<button class="secondary" id="openClip" type="button">Open my clip</button>
+<p class="status" id="clipStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
+<p class="note"><span class="brand"><b>Your privacy:</b></span> HealCUT does not upload your video. YouTube plays the video and creates the clip under YouTube’s own rules.</p>
 </main>
 <script>
 (()=>{
- const fileInput=document.getElementById('video'),preview=document.getElementById('preview'),cutTools=document.getElementById('cutTools'),startInput=document.getElementById('start'),endInput=document.getElementById('end'),playhead=document.getElementById('playhead'),clock=document.getElementById('clock'),markStart=document.getElementById('markStart'),markEnd=document.getElementById('markEnd'),make=document.getElementById('make'),status=document.getElementById('status'),download=document.getElementById('download'),progress=document.getElementById('progress'),bar=document.getElementById('bar');
- let ffmpeg=null,inputUrl=null,outputUrl=null;
- const timeLabel=value=>{value=Number(value)||0;const mins=Math.floor(value/60),secs=Math.floor(value%60);return mins+':'+String(secs).padStart(2,'0')};
- const showClock=()=>{clock.textContent=timeLabel(preview.currentTime)+' / '+timeLabel(preview.duration)};
- const seekTo=value=>{const n=Number(value);if(Number.isFinite(n)&&Number.isFinite(preview.duration))preview.currentTime=Math.min(preview.duration,Math.max(0,n))};
- fileInput.addEventListener('change',()=>{const file=fileInput.files&&fileInput.files[0];download.hidden=true;if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl=null}if(inputUrl)URL.revokeObjectURL(inputUrl);if(!file){preview.hidden=true;cutTools.hidden=true;status.textContent='Choose a video to begin.';return}if(file.size>200*1024*1024){fileInput.value='';preview.hidden=true;cutTools.hidden=true;status.textContent='This video is larger than 200 MB. Choose a smaller video for better results on a phone.';return}inputUrl=URL.createObjectURL(file);preview.src=inputUrl;preview.hidden=false;cutTools.hidden=false;preview.onloadedmetadata=()=>{const duration=preview.duration;playhead.max=String(duration);playhead.value='0';startInput.max=String(duration);endInput.max=String(duration);startInput.value='0';endInput.value=String(duration);showClock();status.textContent='Video ready. Play it or drag the timeline, then mark the start and end of your cut.'}});
- preview.addEventListener('timeupdate',()=>{if(Number.isFinite(preview.duration)){playhead.value=String(preview.currentTime);showClock();if(!preview.paused&&preview.currentTime>=Number(endInput.value)){preview.pause();preview.currentTime=Number(endInput.value)}}});
- playhead.addEventListener('input',()=>{seekTo(playhead.value);showClock()});
- startInput.addEventListener('change',()=>{if(preview.currentTime<Number(startInput.value)||preview.currentTime>Number(endInput.value))seekTo(startInput.value)});
- endInput.addEventListener('change',()=>{if(preview.currentTime>Number(endInput.value))seekTo(endInput.value)});
- markStart.addEventListener('click',()=>{startInput.value=String(Number(preview.currentTime.toFixed(1)));status.textContent='Cut start set to '+startInput.value+' seconds.'});
- markEnd.addEventListener('click',()=>{endInput.value=String(Number(preview.currentTime.toFixed(1)));status.textContent='Cut end set to '+endInput.value+' seconds.'});
- async function blobURL(url,type){const response=await fetch(url);if(!response.ok)throw Error('Could not download the video tool. Check your internet connection and try again.');return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}))}
- async function loadFFmpeg(){if(ffmpeg)return ffmpeg;if(!window.FFmpegWASM)throw Error('The video tool did not load. Refresh this page and try again.');status.textContent='Getting the video tool ready. This first download is about 31 MB…';const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';const worker=await blobURL('https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.10/umd/814.ffmpeg.min.js','text/javascript');ffmpeg=new FFmpegWASM.FFmpeg();ffmpeg.on('progress',({progress:p})=>{bar.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%'});await ffmpeg.load({classWorkerURL:worker,coreURL:await blobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await blobURL(base+'/ffmpeg-core.wasm','application/wasm')});return ffmpeg}
- make.addEventListener('click',async()=>{const file=fileInput.files&&fileInput.files[0],a=Number(startInput.value),b=Number(endInput.value);download.hidden=true;if(!file){status.textContent='Choose a video first.';return}if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=a){status.textContent='Enter an end time that is greater than the start time.';return}if(Number.isFinite(preview.duration)&&b>preview.duration){status.textContent='The end time is past the end of this video.';return}preview.pause();make.disabled=true;progress.hidden=false;bar.style.width='0%';try{const engine=await loadFFmpeg();status.textContent='Making your cut… keep this page open.';const inputName='healcut-input';const outputName='healcut-clip.mp4';await engine.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));await engine.exec(['-ss',String(a),'-i',inputName,'-t',String(b-a),'-c:v','libx264','-preset','ultrafast','-crf','24','-c:a','aac','-movflags','+faststart','-pix_fmt','yuv420p',outputName]);const data=await engine.readFile(outputName);outputUrl=URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));download.href=outputUrl;download.download='HealCUT-cut.mp4';download.textContent='Save my cut';download.hidden=false;status.textContent='Your cut is ready. Tap “Save my cut” to download it.';await engine.deleteFile(inputName);await engine.deleteFile(outputName)}catch(error){status.textContent=error.message||'HealCUT could not make this cut. Try a shorter video.'}finally{make.disabled=false}});
+ const link=document.getElementById('youtubeLink'),show=document.getElementById('showVideo'),status=document.getElementById('status'),preview=document.getElementById('preview'),player=document.getElementById('player'),open=document.getElementById('openYoutube'),clipLink=document.getElementById('clipLink'),openClip=document.getElementById('openClip'),clipStatus=document.getElementById('clipStatus');
+ let watchUrl='';
+ function parseVideoUrl(raw){
+  let url;try{url=new URL(raw.trim())}catch{return null}
+  const host=url.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');
+  if(host!=='youtube.com'&&host!=='youtu.be')return null;
+  let id='';
+  if(host==='youtu.be')id=url.pathname.split('/').filter(Boolean)[0]||'';
+  else if(url.pathname==='/watch')id=url.searchParams.get('v')||'';
+  else {const parts=url.pathname.split('/').filter(Boolean);if(['live','shorts','embed','v'].includes(parts[0]))id=parts[1]||''}
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null
+ }
+ show.addEventListener('click',()=>{
+  const id=parseVideoUrl(link.value);
+  if(!id){status.textContent='That does not look like a YouTube video link. Copy the link from YouTube and try again.';preview.hidden=true;open.hidden=true;player.src='';return}
+  watchUrl='https://www.youtube.com/watch?v='+id;
+  player.src='https://www.youtube-nocookie.com/embed/'+id;
+  preview.hidden=false;open.hidden=false;
+  status.textContent='Video found. Preview it here, then open YouTube to make your shareable clip.';
+ });
+ open.addEventListener('click',()=>{if(watchUrl)window.open(watchUrl,'_blank','noopener,noreferrer')});
+ openClip.addEventListener('click',()=>{
+  let url;try{url=new URL(clipLink.value.trim())}catch{clipStatus.textContent='Paste the clip link from YouTube first.';return}
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  if(host!=='youtube.com'||!url.pathname.startsWith('/clip/')){clipStatus.textContent='Paste a YouTube clip link that starts with youtube.com/clip/.';return}
+  clipStatus.textContent='Opening your YouTube clip…';window.open(url.href,'_blank','noopener,noreferrer');
+ });
 })();
 </script>
-</body></html>
+</body>
+</html>
