@@ -1,31 +1,32 @@
 # HealCUT
 
-## Make a shareable YouTube clip on your phone
+## Record a clip from a live YouTube stream
 
-**[Open HealCUT in your phone browser](https://elzzy.github.io/HealCut/)**
+**[Open HealCUT](https://elzzy.github.io/HealCut/)** on a computer in Chrome or Edge.
 
-1. Paste a YouTube video or livestream link and tap **Show video**.
-2. Tap **Open video in YouTube**.
-3. In YouTube, tap **Clip** (sometimes under **More**), choose 5–60 seconds, add a title, then tap **Share clip**.
+1. Paste the church livestream link and choose **Load & connect**.
+2. Drag the timeline and the **IN** and **OUT** handles to choose the section. For example, set **IN** to `00:15` and **OUT** to `05:00`.
+3. Choose **Clip this range**. When the browser asks what to share, choose the HealCUT tab and turn on tab audio.
+4. HealCUT records the selected playback, leaves the livestream running, and prepares an MP4 you can download.
 
-YouTube creates and hosts the shareable clip. It is not an MP4 download. Clips must be enabled for the video; live streams need DVR and have additional time limits. [Read YouTube’s clip instructions](https://support.google.com/youtube/answer/10332730).
+The browser records the visible YouTube player area and its tab audio. HealCUT saves a 1080p MP4; the picture quality depends on the source stream. YouTube DVR must be enabled, and the selected section must still be available in its rewind window.
 
-HealCUT checks the pasted link in your browser and does not save it.
+Live screen recording needs a desktop browser. Phone browsers cannot let a web page record another app’s screen. On a phone, use its built-in screen recorder, then move the saved video to a computer to trim it with HealCUT.
 
-## Download and start on Windows
+## Download and start HealCUT on Windows
 
 **[Download HealCUT for Windows](https://github.com/Elzzy/HealCut/releases/latest/download/HealCUT-Windows-Portable.zip)**
 
 1. Open your **Downloads** folder.
 2. Right-click **HealCUT-Windows-Portable.zip** and choose **Extract All…**. Choose **Extract**.
 3. Open the new **HealCut** folder and double-click **START HERE.txt**.
-4. To open HealCUT, double-click **Run HealCUT.bat**. Leave the black window open while you use the app; close it when you are done.
+4. Double-click **Run HealCUT.bat**. Leave the black window open while you use the app; close it when you are done.
 
-You do not need to install Python or FFmpeg. Keep everything in the extracted folder together. If Windows shows a security warning you do not recognize, stop and ask someone you trust for help.
+The portable app includes Python and FFmpeg. Keep the files together in the extracted folder.
 
-## Other HealCUT tools
+## Cut an existing video file
 
-The Windows app can also make clips from video files on the computer. For its usage and setup, open the **Run HealCUT.bat** app on Windows.
+In the Windows app, find **Python cutter · saved video files**, choose a video, enter start and end times in seconds, then choose **Cut with Python**. The result downloads as an MP4.
 
 ## Run locally from source
 
