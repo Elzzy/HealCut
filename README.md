@@ -1,5 +1,13 @@
 # HealCUT
 
+## Use HealCUT on a phone, from anywhere
+
+**[Open HealCUT in your phone browser](https://elzzy.github.io/HealCut/)**
+
+Choose a video saved on your Android phone or iPhone, enter start and end times, then tap **Make my clip** and **Save my clip**. Your video is processed in the browser on your device; it is not uploaded to HealCUT.
+
+The first use downloads the browser video tool (about 31 MB). Keep the page open while it works. Shorter videos work best on phones, especially older models.
+
 ## Download and start on Windows
 
 **[Download HealCUT for Windows](https://github.com/Elzzy/HealCut/releases/latest/download/HealCUT-Windows-Portable.zip)**
@@ -11,11 +19,9 @@
 
 You do not need to install Python or FFmpeg. Keep everything in the extracted folder together. If Windows shows a security warning you do not recognize, stop and ask someone you trust for help.
 
-[See the full beginner guide](https://github.com/Elzzy/HealCut/releases/latest).
-
 ## What HealCUT does
 
-HealCUT is a browser-based clipping studio. It can make a clip from a video file already on your computer, or record a section of a public or unlisted YouTube Live stream using browser tab sharing.
+HealCUT is a browser-based clipping studio. The phone web app trims a video saved on your device. The Windows app can make clips from video files on the computer or record a section of a public or unlisted YouTube Live stream using browser tab sharing.
 
 ### Clip a video file on your computer
 
@@ -26,7 +32,7 @@ HealCUT is a browser-based clipping studio. It can make a clip from a video file
 
 Large videos can take a while to process. HealCUT exports 1920×1080 MP4 and preserves the source proportions.
 
-### Clip a YouTube Live stream
+### Clip a YouTube Live stream on Windows
 
 Paste a public or unlisted YouTube Live link and choose **Load & connect**. If asked, share the HealCUT browser tab and turn on tab audio. The stream must allow rewinding. Keep HealCUT open during recording.
 
