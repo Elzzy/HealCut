@@ -53,26 +53,44 @@ public final class MainActivity extends Activity {
         scroll.setFillViewport(true);
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(20), dp(18), dp(20), dp(24));
+        page.setPadding(dp(20), dp(20), dp(20), dp(32));
         page.setBackgroundColor(0xFF10110F);
         scroll.addView(page);
 
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
         TextView brand = label("HealCUT", 25, true);
         brand.setTextColor(0xFFD6F36A);
-        page.addView(brand);
-        TextView title = label("Record a livestream clip", 23, true);
+        topBar.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        Button profile = button("Profile", false);
+        profile.setOnClickListener(v -> Toast.makeText(this, "Account setup will be available when sign-in is connected.", Toast.LENGTH_LONG).show());
+        topBar.addView(profile, new LinearLayout.LayoutParams(-2, dp(44)));
+        page.addView(topBar);
+        TextView greeting = label("YOUR CHURCH, YOUR MOMENT", 11, true);
+        greeting.setTextColor(0xFFD6F36A);
+        greeting.setPadding(0, dp(24), 0, 0);
+        page.addView(greeting);
+        TextView title = label("Make a clip\nworth sharing.", 30, true);
         title.setTextColor(0xFFF5F4EE);
-        title.setPadding(0, dp(18), 0, dp(3));
+        title.setPadding(0, dp(8), 0, dp(8));
         page.addView(title);
-        TextView intro = label("Paste your church YouTube Live link, choose the part to save, and let HealCUT record it to this phone.", 15, false);
+        TextView intro = label("Choose a moment from your church livestream and save it as a video on this phone.", 15, false);
         intro.setTextColor(0xFFC1C3B8);
         page.addView(intro);
 
-        page.addView(sectionTitle("1. Paste the livestream link"));
+        TextView newClipLabel = sectionTitle("CREATE A NEW CLIP");
+        newClipLabel.setPadding(0, dp(26), 0, dp(10));
+        page.addView(newClipLabel);
+        LinearLayout linkCard = card(page);
+        TextView linkTitle = label("Livestream link", 15, true);
+        linkTitle.setTextColor(0xFFF5F4EE);
+        linkCard.addView(linkTitle);
         linkInput = field("Paste a YouTube link", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-        page.addView(linkInput);
+        linkCard.addView(linkInput, matchWrap());
         Button load = button("Load livestream", true);
-        page.addView(load, matchWrap());
+        LinearLayout.LayoutParams loadParams = matchWrap();
+        loadParams.topMargin = dp(8);
+        linkCard.addView(load, loadParams);
 
         preview = new WebView(this);
         preview.setVisibility(View.GONE);
@@ -87,8 +105,10 @@ public final class MainActivity extends Activity {
         playerParams.topMargin = dp(12);
         page.addView(preview, playerParams);
 
-        page.addView(sectionTitle("2. Choose the section"));
-        TextView timeHint = label("Times are seconds on the livestream. Example: 15 to 300 records 00:15–05:00.", 13, false);
+        TextView section = sectionTitle("CHOOSE YOUR MOMENT");
+        section.setPadding(0, dp(24), 0, dp(8));
+        page.addView(section);
+        TextView timeHint = label("Enter the start and end in seconds. For example, 15 to 300 records 00:15–05:00.", 13, false);
         timeHint.setTextColor(0xFFC1C3B8);
         page.addView(timeHint);
         LinearLayout range = new LinearLayout(this);
@@ -116,8 +136,10 @@ public final class MainActivity extends Activity {
         markIn.setOnClickListener(v -> setFieldFromPlayer(inInput));
         markOut.setOnClickListener(v -> setFieldFromPlayer(outInput));
 
-        page.addView(sectionTitle("3. Record and save"));
-        TextView notice = label("HealCUT records the fullscreen livestream picture and playback sound from IN to OUT, then saves an MP4 in Movies/HealCUT. Nothing is uploaded. Android will ask you to allow screen and audio capture before recording starts.", 13, false);
+        TextView saveSection = sectionTitle("SAVE TO YOUR PHONE");
+        saveSection.setPadding(0, dp(24), 0, dp(8));
+        page.addView(saveSection);
+        TextView notice = label("HealCUT records the livestream picture and sound between your times. Your MP4 stays on this phone in Movies/HealCUT. Android asks before recording starts.", 13, false);
         notice.setTextColor(0xFFC1C3B8);
         page.addView(notice);
         Button record = button("Record selected section", true);
@@ -271,6 +293,18 @@ public final class MainActivity extends Activity {
         TextView view = label(text, 17, true);
         view.setTextColor(0xFFF5F4EE);
         view.setPadding(0, dp(20), 0, dp(8));
+        return view;
+    }
+
+    private LinearLayout card(LinearLayout parent) {
+        LinearLayout view = new LinearLayout(this);
+        view.setOrientation(LinearLayout.VERTICAL);
+        view.setPadding(dp(16), dp(14), dp(16), dp(16));
+        android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+        shape.setColor(0xFF20221D);
+        shape.setCornerRadius(dp(18));
+        view.setBackground(shape);
+        parent.addView(view, new LinearLayout.LayoutParams(-1, -2));
         return view;
     }
 
