@@ -299,7 +299,7 @@ public final class MainActivity extends Activity {
             if (host.equals("youtu.be")) {
                 String[] p = uri.getPathSegments().toArray(new String[0]);
                 if (p.length > 0) id = p[0];
-            } else if (host.endsWith("youtube.com")) {
+            } else if (host.equals("youtube.com") || host.endsWith(".youtube.com")) {
                 id = uri.getQueryParameter("v");
                 if (id == null) {
                     String[] p = uri.getPathSegments().toArray(new String[0]);
