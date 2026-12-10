@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public final class ProfileActivity extends Activity {
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
@@ -56,12 +55,21 @@ public final class ProfileActivity extends Activity {
         create.setAllCaps(false);
         page.addView(create, new LinearLayout.LayoutParams(-1, dp(50)));
 
-        TextView note = addLabel(page, "Sign-in is not connected yet. Account actions will work after the app owner configures its secure sign-in service.", 13, false, 0xFFC1C3B8);
-        note.setPadding(0, dp(18), 0, 0);
-        android.view.View.OnClickListener notReady = v -> Toast.makeText(this, "Secure sign-in is being set up. Your password has not been sent or saved.", Toast.LENGTH_LONG).show();
-        google.setOnClickListener(notReady);
-        signIn.setOnClickListener(notReady);
-        create.setOnClickListener(notReady);
+        google.setEnabled(false);
+        email.setEnabled(false);
+        password.setEnabled(false);
+        signIn.setEnabled(false);
+        create.setEnabled(false);
+        LinearLayout statusCard = new LinearLayout(this);
+        statusCard.setOrientation(LinearLayout.VERTICAL);
+        statusCard.setPadding(dp(14), dp(13), dp(14), dp(13));
+        statusCard.setBackgroundColor(0xFF25271F);
+        LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(-1, -2);
+        statusParams.topMargin = dp(12);
+        page.addView(statusCard, statusParams);
+        addLabel(statusCard, "ACCOUNT SETUP IN PROGRESS", 11, true, 0xFFD6F36A);
+        TextView note = addLabel(statusCard, "Google and email sign-in will turn on after the app owner connects the secure account service. Your password will not be requested or stored before then.", 13, false, 0xFFC1C3B8);
+        note.setPadding(0, dp(6), 0, 0);
         addLabel(page, "Recordings stay on this phone. Learn more in the privacy policy.", 12, false, 0xFF9EA095).setPadding(0, dp(26), 0, 0);
         setContentView(scroll);
     }
