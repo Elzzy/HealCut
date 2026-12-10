@@ -117,16 +117,16 @@ public final class MainActivity extends Activity {
         TextView section = sectionTitle("CHOOSE YOUR MOMENT");
         section.setPadding(0, dp(24), 0, dp(8));
         page.addView(section);
-        TextView timeHint = label("Enter the start and end in seconds. For example, 15 to 300 records 00:15–05:00.", 13, false);
+        TextView timeHint = label("Use minutes and seconds, like 00:15 to 05:00. You can also enter seconds.", 13, false);
         timeHint.setTextColor(0xFFC1C3B8);
         page.addView(timeHint);
         LinearLayout range = new LinearLayout(this);
         range.setOrientation(LinearLayout.HORIZONTAL);
         range.setGravity(Gravity.CENTER_VERTICAL);
-        inInput = field("Start sec", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        inInput.setText("15");
-        outInput = field("End sec", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        outInput.setText("300");
+        inInput = field("Start  mm:ss", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        inInput.setText("00:15");
+        outInput = field("End  mm:ss", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        outInput.setText("05:00");
         range.addView(inInput, new LinearLayout.LayoutParams(0, dp(52), 1));
         View gap = new View(this);
         range.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
@@ -194,7 +194,8 @@ public final class MainActivity extends Activity {
         preview.evaluateJavascript("window.healcutGetTime()", value -> {
             try {
                 double time = Double.parseDouble(value);
-                field.setText(String.format(Locale.US, "%.1f", time));
+                long whole = Math.max(0, (long) time);
+                field.setText(String.format(Locale.US, "%02d:%02d", whole / 60, whole % 60));
             } catch (Exception ignored) {
                 Toast.makeText(this, "Player time is not ready yet.", Toast.LENGTH_SHORT).show();
             }
@@ -265,7 +266,18 @@ public final class MainActivity extends Activity {
     }
 
     private double number(EditText input) {
-        try { return Double.parseDouble(input.getText().toString().trim()); }
+        try {
+            String value = input.getText().toString().trim();
+            if (value.contains(":")) {
+                String[] parts = value.split(":", -1);
+                if (parts.length != 2) return Double.NaN;
+                int minutes = Integer.parseInt(parts[0]);
+                int seconds = Integer.parseInt(parts[1]);
+                if (minutes < 0 || seconds < 0 || seconds >= 60) return Double.NaN;
+                return minutes * 60.0 + seconds;
+            }
+            return Double.parseDouble(value);
+        }
         catch (Exception e) { return Double.NaN; }
     }
 
