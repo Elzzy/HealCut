@@ -1,0 +1,54 @@
+name: Build HealCUT Android app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 16 build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build app bundle and installable debug APK
+        working-directory: android
+        run: gradle --no-daemon :app:bundleRelease :app:assembleDebug
+
+      - name: Collect build outputs
+        run: |
+          mkdir -p android-output
+          cp android/app/build/outputs/bundle/release/app-release.aab android-output/HealCUT-unsigned.aab
+          cp android/app/build/outputs/apk/debug/app-debug.apk android-output/HealCUT-debug.apk
+
+      - name: Upload Android build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HealCUT-Android-build
+          path: android-output/*
+          if-no-files-found: error
+          retention-days: 30
