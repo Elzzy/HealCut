@@ -16,4 +16,6 @@ Only record livestreams you are allowed to use.
 
 **Privacy policy URL:** https://elzzy.github.io/HealCut/privacy.html
 
-**Store assets still needed from the publisher:** 512 × 512 app icon, feature graphic, phone screenshots, contact details, content rating answers, and completed Data safety form.
+**Prepared store asset:** [HealCUT 512 × 512 icon](PLAY_ASSETS/healcut-icon-512.png).
+
+**Still needed from the publisher:** feature graphic, phone screenshots from a real device, support contact details, content rating answers, and completed Data safety form. Review all listing copy and confirm the privacy disclosures match the final Firebase configuration before submission.
