@@ -36,12 +36,15 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Prepare publisher upload key
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/healcut-upload.jks"
-          chmod 600 "$RUNNER_TEMP/healcut-upload.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/healcut-upload.jks"
+            chmod 600 "$RUNNER_TEMP/healcut-upload.jks"
+          else
+            echo "No publisher key configured; the Play bundle will be unsigned."
+          fi
 
       - name: Build app bundle and installable debug APK
         working-directory: android
