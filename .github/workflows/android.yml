@@ -37,14 +37,27 @@ jobs:
       - name: Install Android 16 build tools
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Prepare publisher upload key
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/healcut-upload.jks"
+          chmod 600 "$RUNNER_TEMP/healcut-upload.jks"
+
       - name: Build app bundle and installable debug APK
         working-directory: android
         run: gradle --no-daemon :app:bundleRelease :app:assembleDebug
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/healcut-upload.jks
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
       - name: Collect build outputs
         run: |
           mkdir -p android-output
-          cp android/app/build/outputs/bundle/release/app-release.aab android-output/HealCUT-unsigned.aab
+          cp android/app/build/outputs/bundle/release/app-release.aab android-output/HealCUT-release.aab
           cp android/app/build/outputs/apk/debug/app-debug.apk android-output/HealCUT-debug.apk
           mkdir -p docs/downloads
           cp android/app/build/outputs/apk/debug/app-debug.apk docs/downloads/HealCUT.apk
