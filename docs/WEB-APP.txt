@@ -1,1 +1,2 @@
 HealCUT's phone web app is index.html in this folder. GitHub Pages publishes this folder through the repository workflow. Video processing runs in the visitor's browser; selected video files are not uploaded to the site. FFmpeg WebAssembly is fetched from jsDelivr and cdnjs when the visitor creates their first clip.
+Android installer: https://elzzy.github.io/HealCut/downloads/HealCUT.apk
