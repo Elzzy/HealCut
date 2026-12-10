@@ -26,6 +26,8 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
             android:screenOrientation="landscape" />
+        <activity android:name=".LibraryActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
         <service
             android:name=".ScreenRecordService"
             android:exported="false"
