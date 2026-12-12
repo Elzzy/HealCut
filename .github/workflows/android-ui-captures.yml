@@ -1,0 +1,78 @@
+name: Capture HealCUT Play screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/android-ui-captures.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android 16 build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build the app for screenshot capture
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Capture real app screens in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            mkdir -p android/PLAY_ASSETS/screenshots
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.healcut.app/.MainActivity
+            sleep 4
+            adb exec-out screencap -p > android/PLAY_ASSETS/screenshots/01-create-clip.png
+            adb shell uiautomator dump /sdcard/healcut-ui.xml >/dev/null
+            adb shell cat /sdcard/healcut-ui.xml > /tmp/healcut-ui.xml
+            MY_CLIPS_BOUNDS=$(python3 -c 'import xml.etree.ElementTree as E; r=E.parse("/tmp/healcut-ui.xml").getroot(); print(next(n.attrib["bounds"] for n in r.iter("node") if n.attrib.get("text")=="My clips"))')
+            MY_CLIPS_CENTER=$(python3 -c 'import re,sys; a,b,c,d=map(int,re.findall(r"\d+",sys.argv[1])); print((a+c)//2, (b+d)//2)' "$MY_CLIPS_BOUNDS")
+            adb shell input tap $MY_CLIPS_CENTER
+            sleep 2
+            adb exec-out screencap -p > android/PLAY_ASSETS/screenshots/02-my-clips.png
+            adb shell input keyevent 4
+            sleep 1
+            adb shell uiautomator dump /sdcard/healcut-ui.xml >/dev/null
+            adb shell cat /sdcard/healcut-ui.xml > /tmp/healcut-ui.xml
+            PROFILE_BOUNDS=$(python3 -c 'import xml.etree.ElementTree as E; r=E.parse("/tmp/healcut-ui.xml").getroot(); print(next(n.attrib["bounds"] for n in r.iter("node") if n.attrib.get("text")=="Profile"))')
+            PROFILE_CENTER=$(python3 -c 'import re,sys; a,b,c,d=map(int,re.findall(r"\d+",sys.argv[1])); print((a+c)//2, (b+d)//2)' "$PROFILE_BOUNDS")
+            adb shell input tap $PROFILE_CENTER
+            sleep 2
+            adb exec-out screencap -p > android/PLAY_ASSETS/screenshots/03-profile.png
+
+      - name: Upload Play screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: HealCUT-Play-screenshots
+          path: android/PLAY_ASSETS/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
